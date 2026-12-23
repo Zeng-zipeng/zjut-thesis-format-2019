@@ -1,0 +1,375 @@
+% !TeX program = xelatex
+% ZJUT thesis format template calibrated to the reference DOCX/LaTeX baseline.
+% Replace the metadata macros below, then compile twice with XeLaTeX/Tectonic.
+\documentclass[UTF8,a4paper,fontset=none,zihao=-4,openany]{ctexrep}
+
+\newcommand{\ThesisTitle}{【论文中文题目】}
+\newcommand{\ThesisAuthor}{【作者姓名】}
+\newcommand{\ThesisSupervisor}{【导师姓名】}
+\newcommand{\ThesisSchool}{浙江工业大学}
+\newcommand{\ThesisDegree}{硕士}
+\newcommand{\ThesisDate}{【提交年月】}
+
+\usepackage{geometry}
+\geometry{
+  a4paper,
+  top=72bp,
+  bottom=72bp,
+  left=90bp,
+  right=90bp,
+  headheight=14bp,
+  headsep=11bp,
+  footskip=23bp
+}
+
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{calc,array,longtable,booktabs,multirow,makecell}
+\usepackage{pdflscape}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{ragged2e}
+\usepackage{hyperref}
+\usepackage{url}
+
+\hypersetup{
+  hidelinks,
+  bookmarksnumbered=false,
+  pdftitle={\ThesisTitle},
+  pdfauthor={\ThesisAuthor}
+}
+
+% Windows fonts required by the calibrated reference format.
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=2.5]{SimSun}
+\setCJKsansfont[AutoFakeBold=2.5]{SimHei}
+\setCJKmonofont{FangSong}
+\setCJKfamilyfont{wzhei}[AutoFakeBold=2.5]{SimHei}
+\setCJKfamilyfont{wzkai}[AutoFakeBold=2.5]{KaiTi}
+\setCJKfamilyfont{wzfang}[AutoFakeBold=2.5]{FangSong}
+\newcommand{\WZHei}{\CJKfamily{wzhei}}
+\newcommand{\WZKai}{\CJKfamily{wzkai}}
+\newcommand{\WZFang}{\CJKfamily{wzfang}}
+\newfontfamily\WZSymbol{SimSun}
+
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\AtBeginDocument{%
+  % ctexrep has a 1.3 line-spread factor; 15.7 bp gives the measured 20.4 bp baseline.
+  \fontsize{12bp}{15.7bp}\selectfont
+  \setlength{\parindent}{2em}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\emergencystretch}{2em}%
+  \setlength{\tabcolsep}{3.0pt}%
+  \setlength{\arrayrulewidth}{0.5pt}%
+  \setlength{\heavyrulewidth}{1.5pt}%
+  \setlength{\lightrulewidth}{0.5pt}%
+  \setlength{\LTpre}{0pt}%
+  \setlength{\LTpost}{0pt}%
+}
+
+\setcounter{secnumdepth}{-2}
+\setcounter{tocdepth}{3}
+
+\titleformat{\section}[block]
+  {\centering\WZHei\fontsize{16bp}{20bp}\selectfont}
+  {}{0pt}{}
+\titlespacing{\section}{0pt}{0bp}{71bp}
+
+\titleformat{\subsection}[hang]
+  {\raggedright\WZHei\bfseries\fontsize{14bp}{18bp}\selectfont}
+  {}{0pt}{}
+\titlespacing{\subsection}{0pt}{24bp}{18bp}
+
+\titleformat{\subsubsection}[hang]
+  {\raggedright\WZHei\fontsize{12bp}{15bp}\selectfont}
+  {}{0pt}{}
+\titlespacing{\subsubsection}{0pt}{0bp}{0bp}
+
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{0pt}
+\setlength{\cftsubsecindent}{1em}
+\setlength{\cftsubsecnumwidth}{0pt}
+\setlength{\cftsubsubsecindent}{2em}
+\setlength{\cftsubsubsecnumwidth}{0pt}
+\setlength{\cftbeforesecskip}{-0.5bp}
+\setlength{\cftbeforesubsecskip}{-0.5bp}
+\setlength{\cftbeforesubsubsecskip}{-0.5bp}
+\setlength{\cftbeforefigskip}{-0.5bp}
+\setlength{\cftbeforetabskip}{-0.5bp}
+\setlength{\cftfigindent}{0pt}
+\setlength{\cftfignumwidth}{0pt}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cfttabnumwidth}{0pt}
+\renewcommand{\cftdotsep}{0.5}
+\renewcommand{\cftsecfont}{\WZHei\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cftsecpagefont}{\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cftsubsecfont}{\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cftsubsecpagefont}{\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cftsubsubsecfont}{\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cftsubsubsecpagefont}{\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cftfigfont}{\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cftfigpagefont}{\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cfttabfont}{\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cfttabpagefont}{\fontsize{12bp}{15bp}\selectfont}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{%
+  \fontsize{9bp}{11bp}\selectfont
+  \ifodd\value{page}\ThesisTitle\else\ThesisSchool\ThesisDegree 学位论文\fi}
+\fancyfoot[C]{\fontsize{9bp}{11bp}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headwidth}{\textwidth}
+
+% Landscape page with upright header/footer boxes that consume no body height.
+\newenvironment{WZLandscape}
+  {\begin{landscape}\thispagestyle{empty}%
+   \setlength{\textwidth}{698bp}%
+   \setlength{\textheight}{451bp}%
+   \setlength{\hsize}{698bp}%
+   \setlength{\linewidth}{698bp}%
+   \setlength{\headwidth}{698bp}%
+   \noindent\makebox[\textwidth][c]{\smash{\raisebox{34bp}{%
+     \fontsize{9bp}{11bp}\selectfont
+     \ifodd\value{page}\ThesisTitle\else\ThesisSchool\ThesisDegree 学位论文\fi}}}%
+   \par\nointerlineskip
+   \noindent\makebox[\textwidth][c]{\smash{\raisebox{31bp}{%
+     \rule{\textwidth}{0.4pt}}}}%
+   \par\nointerlineskip
+   \noindent\makebox[\textwidth][c]{\smash{\raisebox{-442.6bp}{%
+     \fontsize{9bp}{11bp}\selectfont\thepage}}}%
+   \par\nointerlineskip}
+  {\end{landscape}}
+
+\newcommand{\WZTableCaptionZH}[1]{%
+  \par\addcontentsline{lot}{table}{#1}%
+  \noindent\begin{minipage}{\linewidth}\centering
+    \fontsize{10.5bp}{15.6bp}\selectfont\bfseries #1
+  \end{minipage}\par\vspace{1bp}}
+\newcommand{\WZTableCaptionEN}[1]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering
+    \fontsize{10.5bp}{15.6bp}\selectfont\bfseries #1
+  \end{minipage}\par\vspace{2bp}}
+\newcommand{\WZFigureCaptionZH}[2]{%
+  \par\addcontentsline{lof}{figure}{#2}%
+  \noindent\begin{minipage}{\linewidth}\centering
+    \fontsize{10.5bp}{15.6bp}\selectfont\bfseries #1
+  \end{minipage}\par\vspace{0bp}}
+\newcommand{\WZFigureCaptionEN}[1]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering
+    \fontsize{10.5bp}{15.6bp}\selectfont\bfseries #1
+  \end{minipage}\par\vspace{4bp}}
+\newcommand{\WZFigureCaptionContinue}[1]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering
+    \fontsize{10.5bp}{15.6bp}\selectfont\bfseries #1
+  \end{minipage}\par\vspace{0bp}}
+
+\makeatletter
+\newcommand{\WZTableOfContents}{%
+  \clearpage
+  \vspace*{4bp}
+  {\centering\WZHei\fontsize{16bp}{20bp}\selectfont 目\quad 录\par}
+  \vspace{45.5bp}
+  {\@starttoc{toc}}}
+\newcommand{\WZListOfFigures}{%
+  \clearpage
+  \phantomsection\addcontentsline{toc}{section}{插图清单}%
+  \vspace*{4bp}
+  {\centering\WZHei\fontsize{16bp}{20bp}\selectfont 插图清单\par}
+  \vspace{45.5bp}
+  {\@starttoc{lof}}}
+\newcommand{\WZListOfTables}{%
+  \clearpage
+  \phantomsection\addcontentsline{toc}{section}{表格清单}%
+  \vspace*{4bp}
+  {\centering\WZHei\fontsize{16bp}{20bp}\selectfont 表格清单\par}
+  \vspace{45.5bp}
+  {\@starttoc{lot}}}
+\makeatother
+
+\newcommand{\WZFrontHeading}[1]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering
+    \WZHei\fontsize{16bp}{20bp}\selectfont #1
+  \end{minipage}\par\vspace{26bp}}
+\newcommand{\WZBackHeading}[2]{%
+  \par\phantomsection\addcontentsline{toc}{section}{#2}%
+  \noindent\begin{minipage}{\linewidth}\centering
+    \WZHei\fontsize{16bp}{20bp}\selectfont #2
+  \end{minipage}\par\vspace{#1}}
+
+\newcommand{\WZChapter}[1]{%
+  \clearpage\vspace*{4bp}\section{#1}}
+
+\begin{document}
+
+% -------------------- Front cover placeholders --------------------
+\pagenumbering{gobble}
+\pagestyle{empty}
+\begin{titlepage}
+\centering
+\vspace*{42bp}
+{\WZHei\fontsize{42bp}{50bp}\selectfont \ThesisDegree 学位论文\par}
+\vspace{28bp}
+{\WZHei\fontsize{16bp}{24bp}\selectfont \ThesisTitle\par}
+\vspace{42bp}
+{\WZKai\bfseries\fontsize{16bp}{23bp}\selectfont
+作者姓名：\ThesisAuthor\par
+指导教师：\ThesisSupervisor\par
+提交日期：\ThesisDate\par}
+\end{titlepage}
+
+% Add the English cover, declaration and title page here.
+% They remain unnumbered with \thispagestyle{empty}.
+
+% -------------------- Roman-numbered front matter --------------------
+\clearpage
+\pagenumbering{Roman}
+\pagestyle{fancy}
+
+\phantomsection
+\addcontentsline{toc}{section}{摘\quad 要}
+{\centering\WZHei\fontsize{16bp}{23bp}\selectfont \ThesisTitle\par}
+\vspace{26bp}
+\begin{center}
+{\WZHei\fontsize{16bp}{20bp}\selectfont 摘\quad 要\par}
+\end{center}
+\vspace{25bp}
+【中文摘要正文。首行缩进 2 字符。】\par
+\vspace{2bp}
+\textbf{\WZHei 关键词：}【关键词1】，【关键词2】，【关键词3】\par
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{ABSTRACT}
+\begin{center}
+{\fontsize{16bp}{24bp}\selectfont \textbf{ENGLISH THESIS TITLE}\par}
+\end{center}
+\vspace{26bp}
+\begin{center}
+{\fontsize{16bp}{20bp}\selectfont ABSTRACT\par}
+\end{center}
+\vspace{25bp}
+【English abstract paragraph.】\par
+\textbf{KEY WORDS:} keyword one, keyword two, keyword three\par
+
+\WZTableOfContents
+\WZListOfFigures
+\WZListOfTables
+
+% -------------------- Arabic-numbered main body --------------------
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\WZChapter{第一章\ 绪论}\label{chap:introduction}
+\subsection{1.1\ 研究背景与意义}
+\subsubsection{1.1.1\ 格式示例}
+
+【正文示例。中文宋体 12 pt，西文 Times New Roman 12 pt，首行缩进 2 字符，基线约 20.4 bp。】正文引用示例\textsuperscript{[1, 2]}。
+
+\begin{equation}
+  y = ax + b
+  \tag{1-1}
+\end{equation}
+
+% Standard three-line table.
+\needspace{6\baselineskip}
+\WZTableCaptionZH{表1-1\ 三线表示例}
+\WZTableCaptionEN{Table 1-1. Example of a three-line table}
+\par\begingroup
+\fontsize{10.5bp}{14.2bp}\selectfont
+\begin{longtable}{@{}lcc@{}}
+\toprule\noalign{}
+项目 & 数值 & 单位 \\
+\midrule\noalign{}
+示例 & 1.00 & mg/L \\
+\bottomrule\noalign{}
+\end{longtable}
+\endgroup\par
+
+% Figure template (replace \fbox with \includegraphics).
+\begin{figure}[H]
+\centering
+\fbox{\rule{0pt}{120bp}\rule{220bp}{0pt}}
+\WZFigureCaptionZH{图1-1\ 图片与双语题注示例}{图1-1 图片与双语题注示例}
+\WZFigureCaptionEN{Figure 1-1. Example of a bilingual caption}
+\end{figure}
+
+% Landscape table template.
+\begin{WZLandscape}
+\needspace{6\baselineskip}
+\WZTableCaptionZH{表1-2\ 横排表示例}
+\WZTableCaptionEN{Table 1-2. Example of a landscape table}
+\par\begingroup
+\fontsize{10.5bp}{14.2bp}\selectfont
+\setlength{\linewidth}{698bp}
+\begin{longtable}{@{}lccccc@{}}
+\toprule\noalign{}
+项目 & A & B & C & D & E \\
+\midrule\noalign{}
+示例 & 1 & 2 & 3 & 4 & 5 \\
+\bottomrule\noalign{}
+\end{longtable}
+\endgroup\par
+\end{WZLandscape}
+
+\WZChapter{第二章\ 结论与展望}
+\subsection{2.1\ 结论}
+【章标题正文已含章号，请保持本模板自动编号关闭的设置。】
+
+% -------------------- References and back matter --------------------
+\clearpage
+\vspace*{5.5bp}
+\WZBackHeading{44.5bp}{参考文献}
+\begingroup
+\fontsize{10.5bp}{15.0bp}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\leftskip}{1.5em}
+\setlength{\parindent}{-1.5em}
+\justifying
+[1] 【按 GB/T 7714-2015 著录的文献条目】\par
+[2] 【按 GB/T 7714-2015 著录的文献条目】\par
+\endgroup
+
+\clearpage
+\vspace*{5.5bp}
+\WZBackHeading{44.5bp}{致谢}
+【致谢正文。】
+
+\clearpage
+\vspace*{5.5bp}
+\WZBackHeading{49bp}{作者简介}
+\subsection{1\ 作者简介}
+【作者简介。】
+\subsection{2\ 攻读硕士学位期间发表的学术论文}
+【成果列表。】
+
+\clearpage
+\vspace*{5.5bp}
+\WZBackHeading{6.5bp}{学位论文数据集}
+\par\begingroup
+\fontsize{10.5bp}{19.95bp}\selectfont
+\begin{tabular}{|p{0.19\linewidth}|p{0.19\linewidth}|p{0.19\linewidth}|p{0.19\linewidth}|}
+\hline
+密级* & 中图分类号* & UDC* & 论文资助 \\
+\hline
+【待补】 & 【待补】 & 【待补】 & 【待补】 \\
+\hline
+\end{tabular}
+\endgroup\par
+
+\end{document}
